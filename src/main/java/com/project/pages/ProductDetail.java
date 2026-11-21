@@ -25,19 +25,22 @@ public class ProductDetail extends ProductCatalog {
     private WebElement productPrice;
 
     @FindBy (css = "#quantity")
-    private WebElement productQuantity;
+    private WebElement productQuantityInput;
 
     @FindBy (css = ".cart")
     private WebElement addToCartButton;
 
-    @FindBy (xpath = "//p[.//b[contains(text(),'Availability:')]]\"")
+    @FindBy (xpath = "//p[.//b[contains(text(),'Availability:')]]")
     private WebElement productAvailability;
 
-    @FindBy (xpath = "//p[.//b[contains(text(),'Condition:')]]\"")
+    @FindBy (xpath = "//p[.//b[contains(text(),'Condition:')]]")
     private WebElement productCondition;
 
-    @FindBy (xpath = "//p[.//b[contains(text(),'Brand:')]]\"")
+    @FindBy (xpath = "//p[.//b[contains(text(),'Brand:')]]")
     private WebElement productBrand;
+
+    @FindBy (css = "a[data-toggle='tab']")
+    private WebElement productReviewHeader;
 
     @FindBy (css = "#name")
     private WebElement productReviewNameInput;
@@ -74,9 +77,9 @@ public class ProductDetail extends ProductCatalog {
                    .trim();
     }
 
-    public String getProductPrice() {
+    public int getProductPrice() {
         waitForWebElementToAppear(productPrice);
-        return productPrice.getText();
+        return Integer.parseInt(productPrice.getText().replaceAll("\\D", ""));
     }
 
     public String getProductAvailability() {
@@ -99,6 +102,11 @@ public class ProductDetail extends ProductCatalog {
         addToCartButton.click();
     }
 
+    public String getProductReviewHeaderText() {
+        waitForWebElementToAppear(productReviewHeader);
+        return productReviewHeader.getText();
+    }
+
     public void submitProductReview(String name, String email, String review) {
         waitForWebElementToAppear(productReviewNameInput);
         productReviewNameInput.sendKeys(name);
@@ -114,9 +122,9 @@ public class ProductDetail extends ProductCatalog {
     }
 
     public void setProductQuantity(int quantity) {
-        waitForWebElementToAppear(productQuantity);
-        productQuantity.clear();
-        productQuantity.sendKeys(String.valueOf(quantity));
+        waitForWebElementToAppear(productQuantityInput);
+        productQuantityInput.clear();
+        productQuantityInput.sendKeys(String.valueOf(quantity));
     }
     
 }

@@ -1,5 +1,6 @@
 package com.project.pages;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -102,11 +103,12 @@ public class ProductCatalog extends BasePage {
 
     public String getProductsHeaderText() {
         waitForElementToAppear(productsHeader);
-        return driver .findElement(productsHeader).getText();
+        return driver.findElement(productsHeader).getText();
     }
 
     public boolean isProductCatalogPageDisplayed() {
-        return driver.findElement(productsHeader).isDisplayed();
+        return (driver.findElement(productsHeader).isDisplayed() && 
+    getProductsHeaderText().equals("ALL PRODUCTS"));
     }
 
     public void clickWomenCategoryHeaderToggle() {
@@ -214,14 +216,32 @@ public class ProductCatalog extends BasePage {
         return new CategorySubcategoryPage(driver);
     }
 
-    public List<WebElement> getProductNamesBeforeHover() {
+    public List<String> getProductNamesBeforeHover() {
         waitForWebElementToAppear(productCards.get(0)); // Wait for at least one product card to appear
-        return driver.findElements(productNameBeforeHover);
+        List<String> namesList = new ArrayList<>();
+        for (WebElement card : productCards) {
+            namesList.add(card.findElement(productNameBeforeHover).getText());
+        }
+        //return driver.findElements(productNameBeforeHover);
+        return namesList;
     }
 
-    public List<WebElement> getProductPricesBeforeHover() {
+    public List<Integer> getProductPricesBeforeHover() {
         waitForWebElementToAppear(productCards.get(0)); // Wait for at least one product card to appear
-        return driver.findElements(productPriceBeforeHover);
+        return productCards.stream()
+                .map(card -> Integer.parseInt(
+                        card.findElement(productPriceBeforeHover).getText().replaceAll("\\D", "")))
+                .toList();
+    }
+
+    public int getProductPriceBeforeHover(String productName) {
+        waitForWebElementToAppear(productCards.get(0));
+        for (WebElement card : productCards) {
+            if (card.findElement(productNameBeforeHover).getText().equals(productName)) {
+                return Integer.parseInt(card.findElement(productPriceBeforeHover).getText().replaceAll("\\D", ""));
+            }
+        }
+        throw new IllegalArgumentException("Product not found: " + productName);
     }
 
     public void searchProduct(String productName) {
@@ -337,6 +357,11 @@ public class ProductCatalog extends BasePage {
     public void moveCursorAwayFromProductCard() {
         waitForWebElementToAppear(womenCategoryHeaderToggle);
         new Actions(driver).moveToElement(womenCategoryHeaderToggle).perform();
+    }
+
+    public boolean isProductsListVisible() {
+        waitForWebElementToAppear(productCards.get(0));
+        return productCards.size() > 0 && productCards.get(0).isDisplayed();
     }
 
 }
