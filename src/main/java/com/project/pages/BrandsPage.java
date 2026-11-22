@@ -18,4 +18,10 @@ public class BrandsPage extends ProductCatalog {
         return driver.findElement(brandsHeader).getText();
     }
 
+    public boolean isBrandsPageDisplayed() {
+        waitForElementToAppear(brandsHeader);
+        return (driver.findElement(brandsHeader).isDisplayed() && 
+        driver.findElement(brandsHeader).getText().toLowerCase().contains("brand"));
+    }
+
 }

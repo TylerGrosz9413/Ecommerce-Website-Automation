@@ -44,28 +44,28 @@ public class ProductCatalog extends BasePage {
     @FindBy (css = "a[href='#Kids'] i.fa-plus")
     private WebElement kidsCategoryPlusSignToggle;
 
-    @FindBy (css = "a[href*='/brand products/Polo']")
+    @FindBy (css = "a[href*='/brand_products/Polo']")
     private WebElement poloBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/H&M']")
+    @FindBy (css = "a[href*='/brand_products/H&M']")
     private WebElement hmBrandlink;
 
-    @FindBy (css = "a[href*='/brand products/Madame']")
+    @FindBy (css = "a[href*='/brand_products/Madame']")
     private WebElement madameBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/Mast & Harbour']")
+    @FindBy (css = "a[href*='/brand_products/Mast & Harbour']")
     private WebElement mastHarbourBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/Babyhug']")
+    @FindBy (css = "a[href*='/brand_products/Babyhug']")
     private WebElement babyHugBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/Allen Solly Junior']")
+    @FindBy (css = "a[href*='/brand_products/Allen Solly Junior']")
     private WebElement allenSollyJrBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/Kookie Kids']")
+    @FindBy (css = "a[href*='/brand_products/Kookie Kids']")
     private WebElement kookieKidsBrandLink;
 
-    @FindBy (css = "a[href*='/brand products/Biba']")
+    @FindBy (css = "a[href*='/brand_products/Biba']")
     private WebElement bibaBrandLink;
 
     @FindBy (css = "div.category-products a[data-toggle='collapse']")

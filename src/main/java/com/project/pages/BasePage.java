@@ -118,9 +118,10 @@ public class BasePage {
         videoTutorialsLink.click();
     }
 
-    public void clickContactUsLink() {
+    public ContactUs clickContactUsLink() {
         waitForWebElementToAppear(contactUsLink);
         contactUsLink.click();
+        return new ContactUs(driver);
     }
 
     public void subscribeWithEmail(String email) {

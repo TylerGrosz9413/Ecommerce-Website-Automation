@@ -13,9 +13,9 @@ public class ProductCategoryTest extends BaseTest {
     @DataProvider(name = "categories")
     public Object[][] categories() {
         return new Object[][]{
-            {"WOMEN"}, 
-            {"MEN"}, 
-            {"KIDS"}
+            {"women"}, 
+            {"men"}, 
+            {"kids"}
         };
     }
 
@@ -27,40 +27,42 @@ public class ProductCategoryTest extends BaseTest {
             homePage.clickWomenCategoryHeaderToggle();
             CategorySubcategoryPage categorySubcategoryPage = homePage.clickTopsSubCategoryLink();
             String categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("women") 
-            && categorySubcategoryHeader.toLowerCase().contains("tops"), "Validating correct category header for women tops.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("tops"), "Validating correct category header for " + category + " tops.");
             categorySubcategoryPage.clickWomenCategoryHeaderToggle();
             categorySubcategoryPage.clickDressSubCategoryLink();
             categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("women") 
-            && categorySubcategoryHeader.toLowerCase().contains("dress"), "Validating correct category header for women dress.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("dress"), "Validating correct category header for " + category +" dress.");
             categorySubcategoryPage.clickWomenCategoryHeaderToggle();
             categorySubcategoryPage.clickSareeSubCategoryLink();
             categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("women") 
-            && categorySubcategoryHeader.toLowerCase().contains("saree"), "Validating correct category header for women saree.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("saree"), "Validating correct category header for " + category + " saree.");
         } else if (category.equalsIgnoreCase("men")) {
             homePage.clickMenCategoryHeaderToggle();
             CategorySubcategoryPage categorySubcategoryPage = homePage.clickTShirtsSubCategoryLink();
             String categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("men") 
-            && categorySubcategoryHeader.toLowerCase().contains("tshirts"), "Validating correct category header for men t-shirts.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("tshirts"), "Validating correct category header for " + category + " t-shirts.");
             categorySubcategoryPage.clickMenCategoryHeaderToggle();
             categorySubcategoryPage = homePage.clickJeansSubCategoryLink();
             categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("men") 
-            && categorySubcategoryHeader.toLowerCase().contains("jeans"), "Validating correct category header for men jeans.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("jeans"), "Validating correct category header for " + category + " jeans.");
         } else if (category.equalsIgnoreCase("kids")) {
             homePage.clickKidsCategoryHeaderToggle();
             CategorySubcategoryPage categorySubcategoryPage = homePage.clickKidsDressSubCategoryLink();
             String categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("kids") 
-            && categorySubcategoryHeader.toLowerCase().contains("dress"), "Validating correct category header for kids dress.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("dress"), "Validating correct category header for " +  category + " dress.");
             categorySubcategoryPage.clickKidsCategoryHeaderToggle();
             categorySubcategoryPage.clickTopsTShirtsSubCategoryLink();
             categorySubcategoryHeader = categorySubcategoryPage.getCategorySubcategoryHeaderText();
-            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains("kids") 
-            && categorySubcategoryHeader.toLowerCase().contains("tops & shirts"), "Validating correct category header for kids tops and shirts.");
+            softAssert.assertTrue(categorySubcategoryHeader.toLowerCase().contains(category) 
+            && categorySubcategoryHeader.toLowerCase().contains("tops & shirts"), "Validating correct category header for " + category + " tops and shirts.");
+        } else {
+            softAssert.assertFalse(true, "Invalid category.");
         }
 
         softAssert.assertAll();
