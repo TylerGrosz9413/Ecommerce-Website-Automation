@@ -1,5 +1,6 @@
 package ui;
 
+import java.nio.file.Files;
 import java.util.List;
 
 import org.testng.annotations.Test;
@@ -219,6 +220,25 @@ public class PlaceOrderTest extends BaseTest {
         String orderConfirmationText = orderConfirmationPage.getConfirmationMessageText();
         softAssert.assertEquals(orderConfirmationText, "Congratulations! Your order has been confirmed!", 
             "Validating order confirmation message is populating correctly.");
+        orderConfirmationPage.clickDownloadInvoiceButton();
+
+        boolean downloaded = false;
+        
+        for (int i = 0; i < 50; i++) {
+            if (Files.exists(downloadDir.resolve("invoice.txt"))) {
+                downloaded = true;
+                break;
+            }
+        
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException(e);
+            }
+        }
+        
+        softAssert.assertTrue(downloaded,"Validating invoice was downloaded");
         AccountDeleted accountDeleted = orderConfirmationPage.clickDeleteAccountLink();
         String accountDeletedHeaderText = accountDeleted.getAccountDeletedHeaderText();
         softAssert.assertEquals(accountDeletedHeaderText, "ACCOUNT DELETED!", 

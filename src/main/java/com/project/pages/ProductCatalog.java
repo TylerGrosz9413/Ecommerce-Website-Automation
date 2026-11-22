@@ -91,13 +91,13 @@ public class ProductCatalog extends BasePage {
     private final By continueShoppingAddedToCartPopUp = By.cssSelector("div.modal-content button.btn-success");
     private final By addedToCartHeader = By.cssSelector("div.modal-content h4.modal-title");
     private final By addedToCartMessage = By.cssSelector("div.modal-content p");
-    private final By dressSubCategoryLink = By.linkText("Dress ");
-    private final By topsSubCategoryLink = By.linkText("Tops ");
-    private final By sareeSubCategoryLink = By.linkText("Saree ");
-    private final By tShirtsSubCategoryLink = By.linkText("Tshirts ");
-    private final By jeansSubCategoryLink = By.linkText("Jeans ");
-    private final By kidsdressSubCategoryLink = By.linkText("Dress ");
-    private final By topsTShirtsSubCategoryLink = By.linkText("Tops & Shirts ");
+    private final By dressSubCategoryLink = By.cssSelector("a[href='/category_products/1']");
+    private final By topsSubCategoryLink = By.cssSelector("a[href='/category_products/2']");
+    private final By sareeSubCategoryLink = By.cssSelector("a[href='/category_products/7']");
+    private final By tShirtsSubCategoryLink = By.cssSelector("a[href='/category_products/3']");
+    private final By jeansSubCategoryLink = By.cssSelector("a[href='/category_products/6']");
+    private final By kidsDressSubCategoryLink = By.cssSelector("a[href='/category_products/4']");
+    private final By topsTShirtsSubCategoryLink = By.cssSelector("a[href='/category_products/5']");
 
     //WebElement dress = driver.findElement(By.xpath("//div[contains(.,'Dress')]"));
 
@@ -205,8 +205,8 @@ public class ProductCatalog extends BasePage {
     }
 
     public CategorySubcategoryPage clickKidsDressSubCategoryLink() {
-        waitForElementToBeClickable(kidsdressSubCategoryLink);
-        driver.findElement(kidsdressSubCategoryLink).click();
+        waitForElementToBeClickable(kidsDressSubCategoryLink);
+        driver.findElement(kidsDressSubCategoryLink).click();
         return new CategorySubcategoryPage(driver);
     }
 
