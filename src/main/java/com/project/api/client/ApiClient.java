@@ -56,6 +56,12 @@ public class ApiClient {
                 .post(path);
     }
 
+    public Response postWithoutFormParams(String path) {
+        return createRequest()
+                .when()
+                .post(path);
+    }
+
     public Response postJson(String path, Object body) {
         return RestAssured.given()
                 .baseUri(baseUri)

@@ -29,6 +29,19 @@
         <version>7.0.0-RC1</version>
     </dependency>
 
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>json-path</artifactId>
+        <version>7.0.0-RC1</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>xml-path-gpath</artifactId>
+        <version>7.0.0-RC1</version>
+        <scope>test</scope>
+    </dependency>
+
     <!-- Source: https://mvnrepository.com/artifact/org.hamcrest/hamcrest -->
     <dependency>
         <groupId>org.hamcrest</groupId>

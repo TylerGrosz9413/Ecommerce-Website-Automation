@@ -21,13 +21,13 @@ public class ProductApiClient {
         return apiClient.get("/productsList");
     }
 
-    public Response postToAllProducts() {
-        Map<String, Object> body = Map.of(
-        "name", "Blue T-Shirt",
-        "price", 25,
-        "brand", "Example Brand", 
-        "category", "Women - Dress");
-        return apiClient.postJson("/productsList", body);
+    public Response postToAllProducts(Map<String, Object> jsonBody) {
+        // Map<String, Object> body = Map.of(
+        // "name", "Blue T-Shirt",
+        // "price", 25,
+        // "brand", "Example Brand", 
+        // "category", "Women - Dress");
+        return apiClient.postJson("/productsList", jsonBody);
     }
 
     public Response searchProducts(String searchTerm) {
