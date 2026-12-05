@@ -7,7 +7,7 @@ import java.util.Objects;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import com.project.api.client.ApiClient;
+import com.project.api.client.ProductApiClient;
 
 import base.BaseTest;
 import io.restassured.response.Response;
@@ -50,25 +50,15 @@ public class ProductAPITest extends BaseTest {
             Map.of("Lace Top For Women", "Rs. 1400"),
             Map.of("GRAPHIC DESIGN MEN T SHIRT - BLUE", "Rs. 1389")
     );
-    
-    // @DataProvider (name = "expectedProducts") 
-    // public Object[][] getExpectedProducts() {
-    //     return new Object[][] {
-    //         {"Diva - Women Pink Solid Top", 1999.0}
-    //     };
-    // }
 
     @Test 
     public void getAllProducts() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
-        Response response = apiClient.get("/productsList");
+        ProductApiClient productApiClient = new ProductApiClient();
+        Response response = productApiClient.getAllProducts();
         response.then().statusCode(200);
         response.then().log().all();
         System.out.println("Expected products count: " + EXPECTED_PRODUCTS.size());
-        //response.then()
-        //.body("products[0].name", org.hamcrest.Matchers.equalTo("Diva - Women Pink Solid Top"));
-
         List<Map<String, Object>> products = 
         response.jsonPath().getList("products");
         System.out.println("Total products from API: " + products.size());
@@ -88,7 +78,7 @@ public class ProductAPITest extends BaseTest {
     @Test 
     public void postToAllProducts() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
+        ProductApiClient productApiClient = new ProductApiClient();
         Map<String, Object> requestBody = Map.of(
             "id", 35,
             "name", "Green T-Shirt",
@@ -99,7 +89,7 @@ public class ProductAPITest extends BaseTest {
                 "category", "Tops"
             )
         );
-        Response response = apiClient.postJson("/productsList", requestBody);
+        Response response = productApiClient.postToAllProducts(requestBody);
         response.then().statusCode(200);
         response.then().log().all();
         int responseCode = response.jsonPath().getInt("responseCode");
@@ -109,19 +99,16 @@ public class ProductAPITest extends BaseTest {
         String message = response.jsonPath().getString("message");
         System.out.println("Response message: " + message);
         softAssert.assertEquals(message, "This request method is not supported.", 
-        "Validating the success message after adding a product.");
+        "Validating the error message after trying to add a product.");
         softAssert.assertAll();
     }
 
     @Test 
     public void searchProducts() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
+        ProductApiClient productApiClient = new ProductApiClient();
         String searchTerm = "Top";
-        Response response = apiClient.post(
-                "/searchProduct",
-                Map.of("search_product", searchTerm)
-        );
+        Response response = productApiClient.searchProducts(searchTerm);
         response.then().statusCode(200);
         response.then().log().all();
         List<Map<String, Object>> products = 
@@ -146,12 +133,9 @@ public class ProductAPITest extends BaseTest {
     @Test 
     public void searchProductsWithNoResults() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
+        ProductApiClient productApiClient = new ProductApiClient();
         String searchTerm = "NonExistentProduct";
-        Response response = apiClient.post(
-                "/searchProduct",
-                Map.of("search_product", searchTerm)
-        );
+        Response response = productApiClient.searchProducts(searchTerm);
         response.then().statusCode(200);
         response.then().log().all();
         List<Map<String, Object>> products = 
@@ -164,8 +148,8 @@ public class ProductAPITest extends BaseTest {
     @Test 
     public void searchProductsWithNoSearchTerm() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
-        Response response = apiClient.postWithoutFormParams("/searchProduct");
+        ProductApiClient productApiClient = new ProductApiClient();
+        Response response = productApiClient.searchProductsWithoutSearchTerm();
         response.then().statusCode(200);
         response.then().log().all();
         int responseCode = response.jsonPath().getInt("responseCode");
@@ -183,12 +167,9 @@ public class ProductAPITest extends BaseTest {
     @Test 
     public void searchProductsWithEmptySearchTerm() {
         SoftAssert softAssert = new SoftAssert();
-        ApiClient apiClient = new ApiClient();
+        ProductApiClient productApiClient = new ProductApiClient();
         String searchTerm = "";
-        Response response = apiClient.post(
-                "/searchProduct",
-                Map.of("search_product", searchTerm)
-        );
+        Response response = productApiClient.searchProducts(searchTerm);
         response.then().statusCode(200);
         response.then().log().all();
         List<Map<String, Object>> products = 

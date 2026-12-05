@@ -17,9 +17,13 @@ public class LoginApiClient {
         this(new ApiClient());
     }
 
-    public Response postToVerifyLogin(Object body) {
-        return apiClient.postJson("/verifyLogin", body);
+    public Response postToVerifyLogin(Map<String, ?> formParameters) {
+        return apiClient.post("/verifyLogin", formParameters);
     }
+
+    // public Response postToVerifyLoginJson(Object body) {
+    //     return apiClient.postJson("/verifyLogin", body);
+    // }
 
     public Response deleteToVerifyLogin() {
         return apiClient.delete("/verifyLogin");

@@ -20,13 +20,8 @@ public class BrandApiClient {
         return apiClient.get("/brandsList");
     }
 
-    public Response putToAllBrands() {
-        Map<String, Object> body = Map.of(
-        "name", "Blue T-Shirt",
-        "price", 25,
-        "brand", "Example Brand", 
-        "category", "Women - Dress");
-        return apiClient.putJson("/brandsList", body);
+    public Response putToAllBrands(Map<String, ?> requestBody) {
+        return apiClient.putJson("/brandsList", requestBody);
     }
 
 }

@@ -37,4 +37,8 @@ public class ProductApiClient {
         );
     }
 
+    public Response searchProductsWithoutSearchTerm() {
+        return apiClient.postWithoutFormParams("/searchProduct");
+    }
+
 }
