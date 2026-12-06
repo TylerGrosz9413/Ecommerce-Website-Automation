@@ -42,6 +42,13 @@ public class ApiClient {
                 .get(path);
     }
 
+    public Response getWithPathParam(String path, String pathParameter) {
+        return createRequest()
+                .pathParam("param", pathParameter)
+                .when()
+                .get(path);
+    }
+
     public Response getWithPathParams(String path, Map<String, ?> pathParameters) {
         return createRequest()
                 .pathParams(pathParameters)
@@ -71,6 +78,13 @@ public class ApiClient {
                 .body(body)
                 .when()
                 .post(path);
+    }
+
+    public Response put(String path, Map<String, ?> formParameters) {
+        return createRequest()
+                .formParams(formParameters)
+                .when()
+                .put(path);
     }
 
     public Response putJson(String path, Object body) {

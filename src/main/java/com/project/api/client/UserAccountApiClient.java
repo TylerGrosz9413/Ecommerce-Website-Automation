@@ -17,16 +17,16 @@ public class UserAccountApiClient {
         this(new ApiClient());
     }
 
-    public Response getUserAccountDetailByEmail(Map<String, ?> email) {
-        return apiClient.getWithPathParams("/getUserDetailByEmail", email);
+    public Response getUserAccountDetailByEmail(String email) {
+        return apiClient.get("/getUserDetailByEmail", Map.of("email", email));
     }
 
-    public Response postToCreateUser(Object body) {
-        return apiClient.postJson("/createAccount", body);
+    public Response postToCreateUser(Map<String, ?> formParameters) {
+        return apiClient.post("/createAccount", formParameters);
     }
 
-    public Response putToUpdateUser(Object body) {
-        return apiClient.putJson("/updateAccount", body);
+    public Response putToUpdateUser(Map<String, ?> formParameters) {
+        return apiClient.put("/updateAccount", formParameters);
     }
 
     public Response deleteToDeleteUser(Map<String, ?> formParameters) {
